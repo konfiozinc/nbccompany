@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NBC COMPANY - Utensilios de Cocina de Calidad Profesional</title>
+    
+    <!-- Meta SEO Básico -->
+    <meta name="description" content="NBC Company - Distribuidor Autorizado de utensilios de cocina de alta gama en Acero Inoxidable Grado Quirúrgico 316L con 50 años de garantía.">
+    <meta name="theme-color" content="#0B0B0B">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- QRCode JS Local -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* RESET & VARIABLES DE DISEÑO PREMIUM */
+        :root {
+            --bg-dark: #0B0B0B;
+            --bg-card: #141414;
+            --bg-elevated: #1A1A1A;
+            --gold-primary: #D4AF37;
+            --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            --gold-border: linear-gradient(135deg, rgba(212,175,55,0.6) 0%, rgba(212,175,55,0.1) 100%);
+            --text-light: #FFFFFF;
+            --text-muted: #A3A3A3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #050505;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        /* CONTENEDOR PRINCIPAL TIPO LANDING PREMIUM */
+        .card-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg-dark);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        @media (min-width: 480px) {
+            .card-container {
+                border-radius: 24px;
+                min-height: 850px;
+                margin: 1.5rem 0;
+                border: 1px solid rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .scroll-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 2rem;
+        }
+
+        .scroll-wrapper::-webkit-scrollbar { width: 4px; }
+        .scroll-wrapper::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 4px; }
+
+        /* HERO & HEADER */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,11,11,0.3) 0%, rgba(11,11,11,0.95) 100%);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            margin-top: -80px;
+        }
+
+        .logo-ring {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #0B0B0B;
+            padding: 4px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .logo-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 2px;
+            background: var(--gold-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #000;
+        }
+
+        .badge-verified {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: var(--gold-gradient);
+            color: #000;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            border: 2px solid #0B0B0B;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-top: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .brand-subtitle {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+        }
+
+        .brand-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* GRID ACTION BUTTONS */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+            padding: 1.5rem 1.5rem 0 1.5rem;
+        }
+
+        .action-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 0.75rem 0.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-card i {
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+        }
+
+        .action-card span {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: #E5E5E5;
+        }
+
+        .action-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* SECCIONES ESTILIZADAS */
+        .section-block {
+            padding: 1.5rem 1.5rem 0 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--gold-gradient);
+            margin: 0.4rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* QUIÉNES SOMOS CARD */
+        .about-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #D4D4D4;
+            text-align: justify;
+        }
+
+        .about-highlight {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        /* CATEGORÍAS DE PRODUCTO (GRID 2 COLUMNAS) */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .cat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .cat-card i {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+        }
+
+        .cat-card h4 {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .cat-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: var(--bg-elevated);
+        }
+
+        /* PROMO BANNER */
+        .promo-banner {
+            background: linear-gradient(135deg, #1A1A1A 0%, #0B0B0B 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-badge {
+            background: var(--gold-gradient);
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .promo-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* ¿POR QUÉ ELEGIRNOS? */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        .feature-text h5 {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* MASONRY GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 120px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* VIDEO CONTAINER */
+        .video-wrapper {
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* BOTONES DE ACCIÓN PRINCIPALES */
+        .btn-gold {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            width: 100%;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 0.85rem;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        /* FLOATING WHATSAPP BUTTON */
+        .float-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: #FFF;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 99;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* FOOTER BRANDING */
+        .brand-footer {
+            background: #000000;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .brand-footer strong {
+            color: var(--gold-primary);
+        }
+
+        /* MODALS (QR / INSTALACIÓN) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            max-width: 380px;
+            width: 100%;
+            border: 1px solid var(--gold-primary);
+            padding: 1.5rem;
+            position: relative;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA TARJETA DIGITAL -->
+    <div class="card-container">
+        <div class="scroll-wrapper">
+            
+            <!-- HERO HEADER -->
+            <div class="hero-banner">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <!-- PERFIL E IDENTIDAD CORPORATIVA -->
+            <div class="profile-wrapper">
+                <div class="logo-ring">
+                    <img src="https://i.postimg.cc/bvQvT0BW/Captura-de-pantalla-2025-10-07-133233.png" 
+                         alt="NBC Company Logo" 
+                         class="logo-img"
+                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/000000/D4AF37?text=NBC+COMPANY';">
+                    <div class="badge-verified"><i class="fas fa-check"></i></div>
+                </div>
+
+                <h1 class="font-cinzel brand-title">NBC COMPANY</h1>
+                <p class="brand-subtitle">Distribuidor Autorizado Royal Prestige</p>
+                
+                <div class="brand-location">
+                    <i class="fas fa-map-marker-alt" style="color: var(--gold-primary);"></i>
+                    <span>Palmira, Valle del Cauca, Colombia</span>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN RÁPIDA (HERO) -->
+            <div class="quick-actions">
+                <a href="https://wa.me/573041111391?text=Hola%20NBC%20Company,%20deseo%20solicitar%20una%20asesor%C3%ADa%20gratuita." target="_blank" class="action-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="tel:+573041111391" class="action-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Llamar</span>
+                </a>
+                <a href="https://maps.google.com/?q=Palmira+Valle+del+Cauca" target="_blank" class="action-card">
+                    <i class="fas fa-location-dot"></i>
+                    <span>Ubicación</span>
+                </a>
+                <button id="save-contact-btn" class="action-card">
+                    <i class="fas fa-address-card"></i>
+                    <span>Guardar</span>
+                </button>
+            </div>
+
+            <!-- SECCIÓN: QUIÉNES SOMOS -->
+            <div class="section-block">
+                <div class="section-header">
+                    <h3 class="font-cinzel section-title">Quiénes Somos</h3>
+                </div>
+                <div class="about-card">
+                    Comercializamos utensilios de cocina de alta gama en <span class="about-highlight">Acero Inoxidable Grado Quirúrgico 316L</span> respaldados por una garantía de <span class="about-highlight">50 años</span>. Realizamos <span class="about-highlight">asesorías GRATUITAS</span> a domicilio para demostrar cómo preparar alimentos de forma saludable, sin agua, sin sal y sin aceite, protegiendo a tu familia de metales pesados.
+                </div>
+            </div>
+
+            <!-- SECCIÓN: CATEGORÍAS DE PRODUCTOS -->
+            <div class="section-block">
+                <div class="section-header">
+                    <h3 class="font-cinzel section-title">Líneas de Producto</h3>
+                </div>
+                <div class="categories-grid">
+                    <div class="cat-card">
+                        <i class="fas fa-disease"></i>
+                        <h4>Ollas Quirúrgicas</h4>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-fire"></i>
+                        <h4>Sartenes de Alta Gama</h4>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Cuchillos de Precisión</h4>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-wine-glass"></i>
+                        <h4>Sistemas de Filtro & Vajillas</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: PROMOCIÓN / DEMOSTRACIÓN -->
+            <div class="section-block">
+                <div class="promo-banner">
+                    <span class="promo-badge">Experiencia Exclusiva</span>
+                    <h4 class="font-cinzel promo-title">Demostración Gratuita en Casa</h4>
+                    <p class="promo-desc">Agenda una prueba culinaria sin costo en Palmira y conoce la cocina del futuro.</p>
+                    <a href="https://wa.me/573041111391?text=Quiero%20agendar%20mi%20demostraci%C3%B3n%20gratuita%20en%20casa." target="_blank" class="btn-gold">
+                        <i class="fab fa-whatsapp"></i> Agendar Mi Cita
+                    </a>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: ¿POR QUÉ ELEGIRNOS? -->
+            <div class="section-block">
+                <div class="section-header">
+                    <h3 class="font-cinzel section-title">Ventajas Exclusivas</h3>
+                </div>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                        <div class="feature-text">
+                            <h5>Acero Quirúrgico 316L</h5>
+                            <p>Máxima pureza que no altera el sabor ni libera tóxicos.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-award"></i></div>
+                        <div class="feature-text">
+                            <h5>Garantía de 50 Años</h5>
+                            <p>Inversión garantizada de por vida para tu hogar.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-heart-pulse"></i></div>
+                        <div class="feature-text">
+                            <h5>Cocina Saludable</h5>
+                            <p>Cocina sin añadir agua ni aceites grasos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: GALERÍA MASONRY DE PRODUCTOS -->
+            <div class="section-block">
+                <div class="section-header">
+                    <h3 class="font-cinzel section-title">Galería de Productos</h3>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=500&auto=format&fit=crop" alt="Batería Quirúrgica">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?q=80&w=500&auto=format&fit=crop" alt="Sartén de Lujo">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?q=80&w=500&auto=format&fit=crop" alt="Cuchillos de Alta Gama">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=500&auto=format&fit=crop" alt="Cocina Saludable">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: VIDEO DEMOSTRATIVO -->
+            <div class="section-block">
+                <div class="section-header">
+                    <h3 class="font-cinzel section-title">Video Presentación</h3>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="Demostración NBC Company" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- BOTONES SECUNDARIOS DE UTILIDAD -->
+            <div class="section-block" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button id="show-qr-btn" class="btn-outline">
+                    <i class="fas fa-qrcode"></i> Compartir Tarjeta / Código QR
+                </button>
+                <button id="show-instructions-btn" class="btn-outline" style="border: none; color: var(--text-muted); font-size: 0.75rem;">
+                    ¿Cómo instalar esta app en tu celular?
+                </button>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BRANDING OBLIGATORIO -->
+        <div class="brand-footer">
+            NBC COMPANY © 2026 — Creado por <strong>KONFÍO ZINC</strong>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/573041111391?text=Hola%20NBC%20Company,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20productos." target="_blank" class="float-wa" aria-label="Contacto WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- MODAL QR -->
+    <div id="qr-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <h4 class="font-cinzel" style="color: var(--gold-primary); margin-bottom: 1rem;">Código QR Corporativo</h4>
+            <div style="background: white; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 0.8rem;">
+                <div id="qrcode"></div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">Escanea con la cámara de tu móvil para abrir la tarjeta digital.</p>
+        </div>
+    </div>
+
+    <!-- MODAL INSTALACIÓN MÓVIL -->
+    <div id="install-modal" class="modal-overlay">
+        <div class="modal-content" style="text-align: left;">
+            <button class="modal-close-btn">&times;</button>
+            <h4 class="font-cinzel" style="color: var(--gold-primary); margin-bottom: 1rem; text-align: center;">Acceso Directo PWA</h4>
+            <p style="font-size: 0.8rem; margin-bottom: 0.5rem;"><strong style="color: var(--gold-primary);">iPhone (Safari):</strong> Pulsa 'Compartir' y elige 'Agregar a Inicio'.</p>
+            <p style="font-size: 0.8rem;"><strong style="color: var(--gold-primary);">Android (Chrome):</strong> Toca el menú de tres puntos y selecciona 'Instalar aplicación'.</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT VANILLA JS PURO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Manejo genérico de modales
+            const bindModal = (triggerId, modalId) => {
+                const trigger = document.getElementById(triggerId);
+                const modal = document.getElementById(modalId);
+                if (!trigger || !modal) return;
+
+                const open = () => modal.classList.add('active');
+                const close = () => modal.classList.remove('active');
+
+                trigger.addEventListener('click', open);
+                const closeBtn = modal.querySelector('.modal-close-btn');
+                if (closeBtn) closeBtn.addEventListener('click', close);
+                modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+            };
+
+            bindModal('show-qr-btn', 'qr-modal');
+            bindModal('show-instructions-btn', 'install-modal');
+
+            // Generador QR Local
+            const qrBox = document.getElementById('qrcode');
+            if (qrBox) {
+                new QRCode(qrBox, {
+                    text: window.location.href,
+                    width: 160,
+                    height: 160,
+                    colorDark: "#0B0B0B",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+
+            // Descarga vCard Nativa para NBC COMPANY
+            const saveBtn = document.getElementById('save-contact-btn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const vCardData = 
+`BEGIN:VCARD
+VERSION:3.0
+N:Company;NBC;;;
+FN:NBC COMPANY - Royal Prestige
+ORG:NBC Company
+TITLE:Distribuidor Autorizado Royal Prestige
+TEL;TYPE=WORK,VOICE:+573041111391
+TEL;TYPE=CELL,VOICE;PREF=1:+573041111391
+EMAIL:nutricionybienestarconsultores@gmail.com
+ADR;TYPE=WORK:;;Palmira;Valle del Cauca;;;Colombia
+NOTE:Utensilios de Cocina en Acero Quirurgico 316L con 50 años de garantia.
+URL:${window.location.href}
+END:VCARD`;
+
+                    const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'NBC_Company_Royal_Prestige.vcf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
