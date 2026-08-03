@@ -6,7 +6,7 @@
     <title>NBC COMPANY - Utensilios de Cocina de Calidad Profesional</title>
     
     <!-- Meta SEO Básico -->
-    <meta name="description" content="NBC Company - Distribuidor Autorizado Royal Prestige. Utensilios de cocina de alta gama en Acero Inoxidable Quirúrgico 316L con 50 años de garantía.">
+    <meta name="description" content="NBC Company - Distribuidor Autorizado de utensilios de cocina de alta gama en Acero Inoxidable Grado Quirúrgico 316L con 50 años de garantía.">
     <meta name="theme-color" content="#0B0B0B">
 
     <!-- Google Fonts -->
@@ -28,7 +28,6 @@
             --bg-elevated: #1A1A1A;
             --gold-primary: #D4AF37;
             --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
-            --gold-border: linear-gradient(135deg, rgba(212,175,55,0.6) 0%, rgba(212,175,55,0.1) 100%);
             --text-light: #FFFFFF;
             --text-muted: #A3A3A3;
         }
@@ -78,7 +77,7 @@
             flex-grow: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            padding-bottom: 2rem;
+            padding-bottom: 5rem; /* Espacio para no obstruir el botón flotante */
         }
 
         .scroll-wrapper::-webkit-scrollbar { width: 4px; }
@@ -269,7 +268,7 @@
             font-weight: 600;
         }
 
-        /* CATEGORÍAS DE PRODUCTO */
+        /* CATEGORÍAS DE PRODUCTO (GRID 2 COLUMNAS) */
         .categories-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -379,7 +378,7 @@
             color: var(--text-muted);
         }
 
-        /* MASONRY GALLERY */
+        /* MASONRY GALLERY - EXCLUSIVA DE UTENSILIOS Y COCINA */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -389,8 +388,9 @@
         .gallery-item {
             border-radius: 10px;
             overflow: hidden;
-            height: 120px;
+            height: 130px;
             border: 1px solid rgba(212, 175, 55, 0.2);
+            background: #141414;
         }
 
         .gallery-item img {
@@ -471,24 +471,25 @@
             background: rgba(212, 175, 55, 0.08);
         }
 
-        /* FLOATING WHATSAPP BUTTON */
+        /* BOTÓN FLOTANTE DE WHATSAPP DENTRO DEL CONTENEDOR DE LA TARJETA */
         .float-wa {
-            position: fixed;
-            bottom: 20px;
+            position: absolute;
+            bottom: 60px;
             right: 20px;
             background: #25D366;
             color: #FFF;
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            z-index: 99;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+            z-index: 90;
             text-decoration: none;
             transition: transform 0.3s ease;
+            border: 2px solid #0B0B0B;
         }
 
         .float-wa:hover { transform: scale(1.1); }
@@ -499,7 +500,7 @@
             color: var(--text-muted);
             font-size: 0.65rem;
             text-align: center;
-            padding: 1rem;
+            padding: 0.85rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -563,7 +564,7 @@
     <div class="card-container">
         <div class="scroll-wrapper">
             
-            <!-- HERO HEADER CON IMAGEN DE COCINA Y BATERÍA DE ALTA GAMA -->
+            <!-- HERO HEADER -->
             <div class="hero-banner">
                 <div class="hero-overlay"></div>
             </div>
@@ -574,7 +575,7 @@
                     <img src="https://i.postimg.cc/bvQvT0BW/Captura-de-pantalla-2025-10-07-133233.png" 
                          alt="NBC Company Logo" 
                          class="logo-img"
-                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=400&auto=format&fit=crop';">
+                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/000000/D4AF37?text=NBC+COMPANY';">
                     <div class="badge-verified"><i class="fas fa-check"></i></div>
                 </div>
 
@@ -587,7 +588,7 @@
                 </div>
             </div>
 
-            <!-- BOTONES DE ACCIÓN RÁPIDA -->
+            <!-- BOTONES DE ACCIÓN RÁPIDA (HERO) -->
             <div class="quick-actions">
                 <a href="https://wa.me/573041111391?text=Hola%20NBC%20Company,%20deseo%20solicitar%20una%20asesor%C3%ADa%20gratuita." target="_blank" class="action-card">
                     <i class="fab fa-whatsapp"></i>
@@ -624,7 +625,7 @@
                 </div>
                 <div class="categories-grid">
                     <div class="cat-card">
-                        <i class="fas fa-layer-group"></i>
+                        <i class="fas fa-kitchen-set"></i>
                         <h4>Ollas Quirúrgicas</h4>
                     </div>
                     <div class="cat-card">
@@ -636,8 +637,8 @@
                         <h4>Cuchillos de Precisión</h4>
                     </div>
                     <div class="cat-card">
-                        <i class="fas fa-filter"></i>
-                        <h4>Filtros de Agua & Vajillas</h4>
+                        <i class="fas fa-faucet-drip"></i>
+                        <h4>Filtros & Vajillas</h4>
                     </div>
                 </div>
             </div>
@@ -684,23 +685,23 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN: GALERÍA MASONRY EXCLUSIVA DE MENAJE Y UTENSILIOS -->
+            <!-- SECCIÓN: GALERÍA MASONRY DE PRODUCTOS (CORREGIDA EXCLUSIVAMENTE CON UTENSILIOS Y COCINA) -->
             <div class="section-block">
                 <div class="section-header">
                     <h3 class="font-cinzel section-title">Galería de Productos</h3>
                 </div>
                 <div class="gallery-grid">
                     <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=500&auto=format&fit=crop" alt="Batería de Cocina Quirúrgica">
+                        <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=600&auto=format&fit=crop" alt="Batería de Cocina Quirúrgica" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B0B0B/D4AF37?text=Ollas+Quirurgicas';">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?q=80&w=500&auto=format&fit=crop" alt="Sartén de Acero Inoxidable">
+                        <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?q=80&w=600&auto=format&fit=crop" alt="Sartén de Acero Inoxidable" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B0B0B/D4AF37?text=Sartenes+Alta+Gama';">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?q=80&w=500&auto=format&fit=crop" alt="Juego de Cuchillos Profesionales">
+                        <img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?q=80&w=600&auto=format&fit=crop" alt="Juego de Cuchillos Profesionales" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B0B0B/D4AF37?text=Cuchillos+Profesionales';">
                     </div>
                     <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=500&auto=format&fit=crop" alt="Preparación de Alimentos Saludables">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=600&auto=format&fit=crop" alt="Menaje Gourmet de Cocina" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B0B0B/D4AF37?text=Cocina+Saludable';">
                     </div>
                 </div>
             </div>
@@ -727,16 +728,16 @@
 
         </div>
 
+        <!-- BOTÓN FLOTANTE DE WHATSAPP DENTRO DEL CONTENEDOR MÓVIL -->
+        <a href="https://wa.me/573041111391?text=Hola%20NBC%20Company,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20productos." target="_blank" class="float-wa" aria-label="Contacto WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
         <!-- FOOTER BRANDING OBLIGATORIO -->
         <div class="brand-footer">
             NBC COMPANY © 2026 — Creado por <strong>KONFÍO ZINC</strong>
         </div>
     </div>
-
-    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-    <a href="https://wa.me/573041111391?text=Hola%20NBC%20Company,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20productos." target="_blank" class="float-wa" aria-label="Contacto WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
 
     <!-- MODAL QR -->
     <div id="qr-modal" class="modal-overlay">
